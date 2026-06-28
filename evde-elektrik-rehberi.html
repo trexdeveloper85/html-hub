@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evde Elektrik Nasıl Çalışır? — Animasyonlu Rehber</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#141b32; --panel2:#1b2342;
+    --ink:#eef2ff; --muted:#9fb0d4; --line:#2a3457;
+    --amber:#ffb020; --red:#ff4d4d; --green:#37d67a;
+    --blue:#3da9fc; --copper:#e08a3c; --yellow:#ffe24b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg);
+    color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:24px 18px 120px;}
+  header.hero{
+    text-align:center; padding:48px 16px 32px;
+    background:linear-gradient(180deg,#101733,transparent);
+    border-radius:24px; margin-bottom:18px; position:relative; overflow:hidden;
+  }
+  .hero h1{font-size:2.1rem; margin:.2em 0; line-height:1.2}
+  .hero p{color:var(--muted); max-width:560px; margin:8px auto; font-size:1.05rem}
+  .bolt{font-size:3rem; filter:drop-shadow(0 0 14px var(--yellow)); animation:flick 2.4s infinite}
+  @keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.3}96%{opacity:1}}
+
+  nav.toc{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:14px 18px; margin:14px 0 28px;
+  }
+  nav.toc b{color:var(--amber); display:block; margin-bottom:6px; font-size:.85rem; letter-spacing:.5px; text-transform:uppercase}
+  nav.toc a{color:var(--ink); text-decoration:none; display:inline-block; margin:4px 10px 4px 0; font-size:.95rem; border-bottom:1px dashed var(--line)}
+  nav.toc a:hover{color:var(--amber); border-color:var(--amber)}
+
+  section{
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    padding:26px 24px; margin:22px 0;
+  }
+  section h2{font-size:1.5rem; margin:0 0 4px; display:flex; align-items:center; gap:10px}
+  .chip{font-size:.78rem; background:var(--panel2); color:var(--amber); border:1px solid var(--line);
+    border-radius:999px; padding:2px 10px; font-weight:600}
+  h3{color:var(--amber); margin:22px 0 6px; font-size:1.12rem}
+  p{margin:10px 0}
+  .muted{color:var(--muted)}
+  .big{font-size:1.08rem}
+  ul{margin:10px 0; padding-left:22px}
+  li{margin:6px 0}
+  b.k{color:var(--yellow)}
+
+  .card{background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:14px 0}
+  .stage{background:#0a0f22; border:1px solid var(--line); border-radius:16px; padding:18px; margin:16px 0; position:relative; overflow:hidden}
+  .stage-label{position:absolute; top:10px; right:14px; font-size:.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase}
+
+  .note{border-left:4px solid var(--blue); background:rgba(61,169,252,.08); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0}
+  .danger{border-left:4px solid var(--red); background:rgba(255,77,77,.09); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0}
+  .ok{border-left:4px solid var(--green); background:rgba(55,214,122,.09); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0}
+  .kid{border-left:4px solid var(--amber); background:rgba(255,176,32,.08); padding:12px 16px; border-radius:0 12px 12px 0; margin:14px 0}
+  .kid b{color:var(--amber)}
+
+  button{
+    background:var(--blue); color:#05101f; border:0; border-radius:10px; padding:10px 16px;
+    font-weight:700; font-size:.95rem; cursor:pointer; transition:transform .08s, filter .2s; margin:6px 6px 6px 0;
+  }
+  button:hover{filter:brightness(1.1)} button:active{transform:translateY(1px)}
+  button.ghost{background:var(--panel2); color:var(--ink); border:1px solid var(--line)}
+  button.danger-btn{background:var(--red); color:#fff}
+
+  /* ---- flowing wire ---- */
+  .wire{position:relative; height:8px; background:var(--copper); border-radius:8px; margin:18px 0; box-shadow:0 0 0 1px #0006 inset}
+  .electron{position:absolute; top:50%; width:10px; height:10px; border-radius:50%; background:var(--yellow);
+    box-shadow:0 0 8px var(--yellow); transform:translateY(-50%); animation:run 2.2s linear infinite}
+  @keyframes run{from{left:-12px}to{left:100%}}
+
+  /* water analogy */
+  .analogy{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0}
+  @media(max-width:620px){.analogy{grid-template-columns:1fr}}
+  .pipe{height:26px; background:linear-gradient(180deg,#0c2a44,#08374f); border:1px solid #1b5a7a; border-radius:14px; position:relative; overflow:hidden}
+  .water{position:absolute; top:0; bottom:0; width:30px; background:linear-gradient(90deg,transparent,#39b6ff,transparent); animation:flow 1.6s linear infinite}
+  @keyframes flow{from{left:-30px}to{left:100%}}
+  .pipe.high .water{animation-duration:.7s}
+
+  /* breaker demo */
+  .meter{height:30px; background:#0a0f22; border:1px solid var(--line); border-radius:999px; overflow:hidden; position:relative; margin:12px 0}
+  .meter .fill{height:100%; width:0%; background:linear-gradient(90deg,var(--green),var(--yellow),var(--red)); transition:width .35s ease}
+  .meter .max{position:absolute; top:-3px; bottom:-3px; left:75%; width:3px; background:#fff; opacity:.8}
+  .meter .maxlbl{position:absolute; right:6px; top:6px; font-size:.72rem; color:#fff; font-weight:700}
+  .readout{display:flex; gap:18px; flex-wrap:wrap; font-size:.95rem; margin:8px 0}
+  .readout div span{color:var(--yellow); font-weight:800; font-size:1.15rem}
+  .appliances{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+  .appliances button{font-size:.85rem}
+  .appliances button.on{background:var(--green); color:#04210f}
+
+  /* breaker switch */
+  .breaker{display:inline-flex; flex-direction:column; align-items:center; gap:4px; margin:10px 0}
+  .switchbox{width:64px; height:96px; background:#222b46; border:2px solid var(--line); border-radius:10px; position:relative; display:flex; align-items:flex-start; justify-content:center; padding-top:6px}
+  .lever{width:34px; height:42px; background:var(--green); border-radius:6px; transition:transform .25s, background .25s; transform:translateY(0)}
+  .breaker.tripped .lever{transform:translateY(40px); background:var(--red)}
+  .breaker .state{font-size:.8rem; font-weight:700; color:var(--green)}
+  .breaker.tripped .state{color:var(--red)}
+
+  /* wire heat */
+  .heatwire{height:14px; border-radius:10px; background:var(--copper); margin:14px 0; transition:box-shadow .4s, background .4s}
+  .heatwire.hot{background:linear-gradient(90deg,#ff7a00,#ff2e2e); box-shadow:0 0 22px 6px rgba(255,60,0,.7); animation:pulseheat .6s infinite alternate}
+  @keyframes pulseheat{from{filter:brightness(1)}to{filter:brightness(1.4)}}
+
+  /* voltage bars */
+  .vbars{display:flex; align-items:flex-end; gap:24px; height:180px; padding:10px 6px; justify-content:center}
+  .vbar{width:80px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end}
+  .vbar .col{width:46px; border-radius:8px 8px 0 0; background:linear-gradient(180deg,var(--amber),#ff6a00); position:relative; animation:grow 1.2s ease}
+  .vbar.v220 .col{background:linear-gradient(180deg,#ff5a5a,#b30000)}
+  @keyframes grow{from{height:0 !important}}
+  .vbar small{margin-top:8px; color:var(--muted); text-align:center; font-size:.82rem}
+  .vbar .num{font-weight:800; margin-bottom:6px}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.92rem}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left}
+  th{background:var(--panel2); color:var(--amber)}
+
+  /* resistance demo */
+  .slider-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:12px 0}
+  input[type=range]{flex:1; min-width:180px; accent-color:var(--amber); height:6px}
+  .resPipe{position:relative; height:34px; background:linear-gradient(180deg,#0c2a44,#08374f); border:1px solid #1b5a7a; border-radius:12px; overflow:hidden; margin:10px 0; transition:filter .3s}
+  .resPipe .squeeze{position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); background:#0a1626; border-left:1px solid #1b5a7a; border-right:1px solid #1b5a7a; transition:width .3s}
+  .resPipe .drop{position:absolute; top:7px; width:14px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#7fd3ff,#1e88d4); box-shadow:0 0 8px #39b6ff}
+  .resPipe.hot{box-shadow:0 0 18px 4px rgba(255,80,0,.6)}
+
+  /* AC / frequency demo */
+  .wave{width:100%; height:120px; display:block; background:#0a0f22; border-radius:12px}
+  .wavemove{animation:scrollwave 1.2s linear infinite}
+  .wave.hz60 .wavemove{animation-duration:1s}
+  @keyframes scrollwave{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+  .acwire{position:relative; height:10px; background:var(--copper); border-radius:8px; margin:16px 0}
+  .acdot{position:absolute; top:50%; width:11px; height:11px; border-radius:50%; background:var(--yellow); box-shadow:0 0 9px var(--yellow); transform:translate(-50%,-50%)}
+  .acdot.ac{animation:wiggle 1.4s ease-in-out infinite}
+  .acdot.dc{animation:march 2s linear infinite}
+  @keyframes wiggle{0%{left:35%}50%{left:65%}100%{left:35%}}
+  @keyframes march{from{left:-3%}to{left:103%}}
+  .hzbtns button.on{background:var(--amber); color:#2a1800}
+
+  .footer{text-align:center; color:var(--muted); font-size:.85rem; margin-top:40px}
+  .pulse{animation:pp 1.5s infinite}
+  @keyframes pp{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="bolt">⚡</div>
+  <h1>Evde Elektrik Nasıl Çalışır?</h1>
+  <p>Su borularıyla, animasyonlarla ve oyuncak gibi demolarla anlatılmış rehber. 12 yaşındaki biri de, mühendis de keyif alsın diye yazıldı.</p>
+</header>
+
+<nav class="toc">
+  <b>İçindekiler</b>
+  <a href="#elektrik">1. Elektrik nedir?</a>
+  <a href="#su">2. Su benzetmesi (Volt–Amper–Watt)</a>
+  <a href="#direnc">3. Direnç (Ohm)</a>
+  <a href="#ev">4. Elektrik eve nasıl girer?</a>
+  <a href="#mutfak">5. Neden mutfak daha çok güç çeker?</a>
+  <a href="#salter">6. Sigorta neden atar?</a>
+  <a href="#atmazsa">7. Ya sigorta atmazsa? (Yangın)</a>
+  <a href="#voltaj">8. Voltaj: bazı aletler neden fazla ister?</a>
+  <a href="#frekans">9. Frekans (Hz) — AC / DC</a>
+  <a href="#ulkeler">10. Neden ülkeler farklı voltaj kullanır?</a>
+  <a href="#guvenlik">11. Güvenlik kuralları</a>
+</nav>
+
+<!-- 1 -->
+<section id="elektrik">
+  <h2><span class="chip">1</span> Elektrik nedir?</h2>
+  <p class="big">Elektrik, telin içinden akan <b class="k">çok küçük yüklü parçacıkların</b> (elektronların) hareketidir. Tıpkı bir borunun içinden akan su gibi — ama burada akan şey su değil, görünmez minik elektrik parçacıkları.</p>
+
+  <div class="stage">
+    <span class="stage-label">Telin içinde akan elektrik</span>
+    <p class="muted" style="margin-top:0">Bu bakır tel. İçindeki sarı noktalar = akan elektrik:</p>
+    <div class="wire">
+      <span class="electron" style="animation-delay:0s"></span>
+      <span class="electron" style="animation-delay:.4s"></span>
+      <span class="electron" style="animation-delay:.8s"></span>
+      <span class="electron" style="animation-delay:1.2s"></span>
+      <span class="electron" style="animation-delay:1.6s"></span>
+    </div>
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Elektrik = telin içinde akan görünmez bir nehir. Aletini prize taktığında, o nehrin önündeki kapıyı açıyorsun ve elektrik içeri akıp aletini çalıştırıyor.
+  </div>
+
+  <p>Elektriğin çalışması için bir <b class="k">tam tur (devre)</b> gerekir: elektrik prizden çıkar → aletin içinden geçer → tekrar prize döner. Bu turu bir yerinden kesersen (anahtarı kapatırsan) akış durur. Lamba söner.</p>
+</section>
+
+<!-- 2 -->
+<section id="su">
+  <h2><span class="chip">2</span> Su benzetmesi: Volt, Amper, Watt</h2>
+  <p>Elektriği anlamanın en kolay yolu onu <b class="k">su borusu</b> gibi düşünmek. Üç kelime var, hepsini su ile eşleştireceğiz:</p>
+
+  <div class="analogy">
+    <div class="card">
+      <h3 style="margin-top:4px">💧 VOLT = Suyun basıncı</h3>
+      <p class="muted">Borudaki suyu ne kadar kuvvetle ittiğin. Yüksek volt = yüksek basınç = elektriği daha sert iter.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:4px">🌊 AMPER = Su miktarı (akış)</h3>
+      <p class="muted">Saniyede borudan ne kadar su geçtiği. Yüksek amper = bol elektrik akışı = kalın tel gerekir.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:4px">⚡ WATT = Toplam güç</h3>
+      <p class="muted">İşin gerçekte ne kadar büyük olduğu. <b>Watt = Volt × Amper.</b> Bir aletin "ne kadar güçlü" olduğunu söyler.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:4px">🔁 Hepsi bir arada</h3>
+      <p class="muted">Basınç (volt) × akış (amper) = yapılan iş (watt). Aynı işi, yüksek basınç + az suyla <i>veya</i> düşük basınç + bol suyla yapabilirsin.</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="stage-label">Az akış vs. çok akış</span>
+    <p class="muted" style="margin-top:0">Üstteki boru: az elektrik çeken alet (telefon şarjı). Alttaki: çok çeken alet (ısıtıcı). Suyun hızına bak:</p>
+    <p style="margin:4px 0; font-size:.85rem">📱 Telefon şarjı — az amper</p>
+    <div class="pipe"><div class="water"></div></div>
+    <p style="margin:14px 0 4px; font-size:.85rem">🔥 Elektrikli ısıtıcı — çok amper</p>
+    <div class="pipe high"><div class="water"></div><div class="water" style="animation-delay:.35s"></div></div>
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Volt = ne kadar sert ittiğin. Amper = ne kadar çok aktığı. Watt = ikisinin çarpımı, yani aletin gücü. Bir saç kurutma makinesi çok watt'lıdır çünkü çok elektrik "yer".
+  </div>
+</section>
+
+<!-- 3 DİRENÇ -->
+<section id="direnc">
+  <h2><span class="chip">3</span> Direnç: telin elektriğe karşı koyması</h2>
+  <p class="big">Direnç, elektriğin akmasını <b class="k">ne kadar zorlaştırdığıdır.</b> Su benzetmesinde: borunun <b>darlığı veya pürüzü.</b> Dar/pürüzlü boru suyu zorlar — işte o zorluk dirençtir. Birimi <b>Ohm (Ω)</b>.</p>
+
+  <div class="stage">
+    <span class="stage-label">İnteraktif direnç demosu</span>
+    <p class="muted" style="margin-top:0">Kolu kaydır: direnci artırınca boru daralır, su (akım) azalır, ve tel ısınır.</p>
+
+    <div class="slider-row">
+      <span>Direnç:</span>
+      <input type="range" id="resRange" min="1" max="20" value="4">
+      <span><b id="resVal" style="color:var(--amber)">4</b> Ω</span>
+    </div>
+
+    <div class="resPipe" id="resPipe">
+      <div class="drop" id="resDrop" style="left:-14px"></div>
+      <div class="squeeze" id="resSqueeze" style="width:20%"></div>
+    </div>
+
+    <div class="readout">
+      <div>Voltaj (sabit): <span style="color:#fff">220</span> V</div>
+      <div>Akım: <span id="resAmp">55</span> A</div>
+      <div>Isınma: <span id="resHeat">Az</span></div>
+    </div>
+    <p class="muted" id="resMsg">Düşük direnç = bol akım. Yüksek direnç = az akım ama çok ısı.</p>
+  </div>
+
+  <h3>Ohm Yasası — her şeyi bağlayan formül</h3>
+  <div class="card">
+    <p style="font-size:1.15rem; text-align:center; margin:6px 0"><b style="color:var(--yellow)">Akım = Voltaj ÷ Direnç</b> &nbsp;( I = V ÷ R )</p>
+    <p class="muted" style="text-align:center; margin:4px 0">Basınç aynıyken boru ne kadar darsa (direnç yüksekse), o kadar az su geçer.</p>
+  </div>
+
+  <h3>Direnç neden önemli? Çünkü <u>ısı</u> üretir</h3>
+  <p>Elektrik bir dirençten geçerken enerjisinin bir kısmını <b class="k">ısıya</b> çevirir. Bu bazen <b>tam istediğimiz şeydir</b>, bazen de <b>tehlikedir</b>:</p>
+  <ul>
+    <li>✅ <b>Bilerek:</b> Ekmek kızartıcı, ısıtıcı, fırın, eski ampuller — hepsinin içinde <b>özellikle yüksek dirençli</b> bir tel vardır. Akım geçince kızarır ve ısı/ışık verir. Yani ısıtıcı = "kontrollü direnç".</li>
+    <li>⚠️ <b>Kazara:</b> Normal kablolar <b>düşük dirençli</b> olmalı. Ama tel inceyse, çok uzunsa ya da ek yeri gevşekse direnci artar → o noktada ısınır → 6. bölümdeki yangın riski.</li>
+  </ul>
+
+  <h3>Neyin direnci yüksek, neyin düşük?</h3>
+  <table>
+    <tr><th>Düşük direnç (iyi iletken)</th><th>Yüksek direnç</th></tr>
+    <tr><td>🟠 Bakır, gümüş, altın</td><td>⚫ Nikrom teli (ısıtıcılarda), kömür</td></tr>
+    <tr><td>Kalın tel</td><td>İnce tel</td></tr>
+    <tr><td>Kısa tel</td><td>Uzun tel</td></tr>
+    <tr><td>Soğuk tel</td><td>Sıcak tel (ısındıkça direnci artar)</td></tr>
+    <tr><td>➡️ Elektriği rahat taşır</td><td>➡️ Elektriği zorlar, ısınır</td></tr>
+  </table>
+
+  <div class="note">
+    <b>ℹ️ İşte bu yüzden evdeki kablolar <span style="color:var(--copper)">bakır</span>dır:</b> bakırın direnci çok düşüktür, yani elektriği boşa ısıya çevirmeden taşır. Mutfak gibi çok akım geçen yerlerde teli <b>kalınlaştırırız</b> — kalın tel = daha düşük direnç = daha az ısınma.
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Direnç = borunun darlığı. Dar boru suyu zorlar ve sürtünmeden ısınır. Isıtıcılar bu ısıyı <i>bilerek</i> yapar; kablolar ise mümkün olduğunca <i>geniş</i> (düşük dirençli) olmalı ki boşuna ısınmasın.
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="ev">
+  <h2><span class="chip">4</span> Elektrik eve nasıl girer?</h2>
+  <p>Elektrik şehirdeki santralden gelir, kalın hatlarla mahalleye, oradan da evine ulaşır. Eve girdiği ilk yer <b class="k">sigorta kutusu (elektrik panosu)</b>'dur.</p>
+
+  <div class="stage">
+    <span class="stage-label">Evin elektrik haritası</span>
+    <svg viewBox="0 0 800 360" width="100%" style="max-height:340px">
+      <!-- main line -->
+      <rect x="20" y="170" width="120" height="10" rx="5" fill="#e08a3c"/>
+      <text x="20" y="160" fill="#9fb0d4" font-size="14">Şehir hattı →</text>
+      <!-- panel -->
+      <rect x="140" y="120" width="90" height="120" rx="10" fill="#1b2342" stroke="#2a3457" stroke-width="2"/>
+      <text x="150" y="115" fill="#ffb020" font-size="14" font-weight="bold">Sigorta kutusu</text>
+      <!-- breakers in panel -->
+      <rect x="152" y="135" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="190" y="135" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="152" y="158" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="190" y="158" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="152" y="181" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="190" y="181" width="28" height="14" rx="3" fill="#ff4d4d"/>
+      <rect x="152" y="204" width="28" height="14" rx="3" fill="#37d67a"/>
+      <rect x="190" y="204" width="28" height="14" rx="3" fill="#37d67a"/>
+
+      <!-- branches -->
+      <!-- kitchen (thick) -->
+      <rect x="230" y="140" width="200" height="8" rx="4" fill="#e08a3c"/>
+      <rect x="430" y="120" width="150" height="50" rx="10" fill="#141b32" stroke="#2a3457"/>
+      <text x="445" y="150" fill="#eef2ff" font-size="15">🍳 Mutfak (kalın tel)</text>
+      <!-- living room (thin) -->
+      <rect x="230" y="200" width="200" height="5" rx="3" fill="#e08a3c"/>
+      <rect x="430" y="185" width="150" height="40" rx="10" fill="#141b32" stroke="#2a3457"/>
+      <text x="445" y="210" fill="#eef2ff" font-size="15">💡 Oturma odası</text>
+      <!-- bedroom -->
+      <rect x="230" y="255" width="200" height="5" rx="3" fill="#e08a3c"/>
+      <rect x="430" y="240" width="150" height="40" rx="10" fill="#141b32" stroke="#2a3457"/>
+      <text x="445" y="265" fill="#eef2ff" font-size="15">🛏️ Yatak odası</text>
+
+      <!-- flowing dots -->
+      <circle r="5" fill="#ffe24b"><animate attributeName="cx" from="20" to="140" dur="1.6s" repeatCount="indefinite"/><animate attributeName="cy" values="175" dur="1.6s" repeatCount="indefinite"/></circle>
+      <circle r="4" fill="#ffe24b"><animate attributeName="cx" from="230" to="430" dur="1.3s" repeatCount="indefinite"/><animate attributeName="cy" values="144" dur="1.3s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+
+  <p>Sigorta kutusundan eve birçok ayrı hat (devre) dağılır. Her oda veya bölge kendi hattına ve kendi <b class="k">sigortasına</b> sahiptir. Bu sayede bir odada sorun çıkarsa sadece o hat kapanır, bütün ev karanlığa gömülmez.</p>
+
+  <div class="note">
+    <b>🔌 Devre = bir grup priz/lamba + onları koruyan tek sigorta.</b> Mutfağın kendi devresi, oturma odasının kendi devresi vardır.
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mutfak">
+  <h2><span class="chip">5</span> Neden mutfak daha çok güç çeker?</h2>
+  <p>Senin de söylediğin gibi: <b class="k">mutfağın daha çok elektriğe ihtiyacı vardır.</b> Sebebi basit — mutfaktaki aletler <b>ısı üretir</b>, ve ısı üretmek elektriğin en çok "yendiği" iştir.</p>
+
+  <p>Bir aleti çalıştırmak için gereken güç (watt) ne kadar yüksekse, o alet o kadar çok amper çeker. Karşılaştır:</p>
+
+  <table>
+    <tr><th>Alet</th><th>Yaklaşık güç</th><th>Ne kadar elektrik çeker?</th></tr>
+    <tr><td>📱 Telefon şarjı</td><td>~5 W</td><td>Çok az</td></tr>
+    <tr><td>💡 LED ampul</td><td>~10 W</td><td>Çok az</td></tr>
+    <tr><td>📺 Televizyon</td><td>~100 W</td><td>Az</td></tr>
+    <tr><td>🍞 Ekmek kızartıcı</td><td>~1000 W</td><td>Çok</td></tr>
+    <tr><td>💨 Saç kurutma</td><td>~1800 W</td><td>Çok</td></tr>
+    <tr><td>🫖 Su ısıtıcı / kettle</td><td>~2000 W</td><td>Çok fazla</td></tr>
+    <tr><td>🔥 Fırın</td><td>~2500 W</td><td>Çok fazla</td></tr>
+  </table>
+
+  <p>Gördüğün gibi mutfaktaki aletler (kettle, fırın, kızartıcı, mikrodalga) listenin <b>en güçlü</b> olanları. Hepsi <b class="k">ısı</b> üretiyor. Bir telefon şarjı bir ampul kadar bile çekmezken, su ısıtıcı tek başına 400 telefon şarjı kadar elektrik çeker!</p>
+
+  <div class="ok">
+    <b>✅ İşte bu yüzden:</b> mutfak hatları <b>daha kalın tellerle</b> döşenir ve <b>daha yüksek amperli sigortalarla</b> korunur (örneğin yatak odası 10–16 amper iken mutfak 20–32 amper). Çünkü o kadar çok elektriğin akacağını biliyoruz — tel ve sigorta buna göre seçilir.
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Isı yapan her şey (ısıtmak, kızartmak, kaynatmak) çok elektrik yer. Mutfak ısı makineleriyle dolu, o yüzden mutfağa daha "kalın bir elektrik borusu" çekilir.
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="salter">
+  <h2><span class="chip">6</span> Sigorta (şalter) neden atar?</h2>
+  <p>Senin sorun tam buydu: <i>"Eğer gereğinden fazla elektrik yüklenirse şalter atar, bu güvenlik için değil mi?"</i> — <b class="k">Evet, kesinlikle güvenlik için.</b></p>
+
+  <p>Her telin taşıyabileceği bir <b>sınır</b> vardır. Bir hatta aynı anda çok fazla güçlü alet takarsan, telden geçmesi gereken amper o sınırı aşar. Tam o anda sigorta <b class="k">kendini kapatır</b> ve akışı keser. İşte demosu — aletleri ekleyip ne olduğuna bak:</p>
+
+  <div class="stage">
+    <span class="stage-label">İnteraktif sigorta demosu</span>
+
+    <div class="readout">
+      <div>Çekilen akım: <span id="ampVal">0</span> A</div>
+      <div>Sigorta sınırı: <span style="color:#fff">16 A</span></div>
+    </div>
+
+    <div class="meter">
+      <div class="fill" id="ampFill"></div>
+      <div class="max"></div>
+      <div class="maxlbl">16A sınır</div>
+    </div>
+
+    <div class="appliances" id="appList">
+      <button data-a="2">💡 Lamba (2A)</button>
+      <button data-a="3">📺 TV (3A)</button>
+      <button data-a="8">🍞 Kızartıcı (8A)</button>
+      <button data-a="8">💨 Saç kurutma (8A)</button>
+      <button data-a="9">🫖 Su ısıtıcı (9A)</button>
+      <button data-a="11">🔥 Fırın (11A)</button>
+    </div>
+
+    <div class="breaker" id="breaker">
+      <div class="switchbox"><div class="lever"></div></div>
+      <div class="state" id="brState">AÇIK ✅</div>
+    </div>
+
+    <p id="brMsg" class="muted">Aletleri ekle. Toplam 16 amperi aşarsa sigorta atacak.</p>
+    <button class="ghost" id="resetBtn">🔄 Sıfırla / Sigortayı kaldır</button>
+  </div>
+
+  <h3>Sigortanın içinde ne olur?</h3>
+  <ul>
+    <li><b class="k">Manyetik tetik:</b> Aniden çok büyük akım geçerse (örn. kısa devre), içindeki minik mıknatıs anında kolu aşağı çeker — milisaniyede.</li>
+    <li><b class="k">Isı tetiği (bimetal):</b> Akım sınırın biraz üstündeyse, içindeki iki metalli şerit ısınıp eğilir ve birkaç saniyede kolu atar.</li>
+  </ul>
+
+  <div class="note">
+    <b>ℹ️ "Sigorta attı" demek</b> = "Bu telden taşıyabileceğinden fazlasını geçirmeye çalıştın, ben de yangın çıkmadan önce elektriği kestim." Yani sigorta atması bir <b>arıza değil</b>, koruma sisteminin <b>başarıyla çalışmasıdır.</b>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="atmazsa">
+  <h2><span class="chip">7</span> Ya sigorta atmazsa ne olur?</h2>
+  <p>Asıl önemli soru bu. Eğer sigorta olmasaydı veya bozuk olup atmasaydı, fazla akım telden geçmeye devam ederdi. Ve işte tehlike burada başlar:</p>
+
+  <div class="stage">
+    <span class="stage-label">Aşırı yüklü tel — sigorta yok</span>
+    <p class="muted" style="margin-top:0">Butona bas: koruma olmadan tele çok akım bindiğinde ne olduğunu izle.</p>
+    <div class="heatwire" id="heatwire"></div>
+    <button id="overloadBtn" class="danger-btn">⚡ Aşırı yük bindir (sigorta yok)</button>
+    <button id="coolBtn" class="ghost">❄️ Soğut</button>
+    <p id="heatMsg" class="muted">Tel şu an normal sıcaklıkta.</p>
+  </div>
+
+  <h3>Adım adım ne olur:</h3>
+  <ol>
+    <li>Çok fazla amper telden zorla geçer.</li>
+    <li>Tel bu akışa <b>direnç</b> gösterir → tel <b class="k">ısınmaya</b> başlar (tıpkı ısıtıcı teli gibi).</li>
+    <li>Tel gittikçe kızarır, etrafındaki plastik <b>yalıtım erir.</b></li>
+    <li>Eriyen plastik ve kıvılcım, duvarın içindeki ahşap/toz ile birleşir → <b class="k">yangın.</b></li>
+  </ol>
+
+  <div class="danger">
+    <b>🔥 Tehlike:</b> Sigorta olmasaydı, evdeki en zayıf tel görünmeden duvarın içinde kızarır ve <b>elektrik yangını</b> çıkarırdı. Bu yüzden hiçbir zaman sigortayı kalın tel/çivi ile "köprülemek" (atmasın diye sabitlemek) yapılmaz — bu, evi yakmanın en hızlı yoludur.
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Sigorta, telin "fazla yorulup yanmasını" engelleyen bir bekçidir. Bekçi olmazsa tel kızarır, plastiği erir ve yangın çıkar. Sigorta attığında aslında "seni az önce yangından kurtardım" diyor.
+  </div>
+
+  <div class="note">
+    <b>Bonus — kaçak akım rölesi (RCD / hayat koruyucu):</b> Normal sigorta <i>teli</i> korur. Bir de <b class="k">insanı</b> koruyan ayrı bir cihaz vardır: elektrik yanlış bir yere (örneğin senin elinden toprağa) kaçarsa onu fark edip 0,03 saniyede keser. Banyo gibi ıslak yerlerde hayat kurtarır.
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="voltaj">
+  <h2><span class="chip">8</span> Voltaj: bazı aletler neden fazla voltaj ister?</h2>
+  <p>Hatırla: <b class="k">voltaj = basınç.</b> Bazı aletler işini yapmak için daha yüksek basınç ister, çünkü çok hızlı çok iş yapmaları gerekir.</p>
+
+  <p>Bir aletin gücü <b>Watt = Volt × Amper</b> idi. Diyelim 2000 W'lık bir su ısıtıcı çalıştıracaksın. İki yolun var:</p>
+
+  <div class="analogy">
+    <div class="card">
+      <h3 style="margin-top:4px">Düşük voltaj (110V) ile</h3>
+      <p class="muted">2000 W ÷ 110 V = <b style="color:var(--yellow)">~18 Amper</b> gerekir. Bol akış → <b>kalın tel</b> şart, tel daha çok ısınır.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:4px">Yüksek voltaj (220V) ile</h3>
+      <p class="muted">2000 W ÷ 220 V = <b style="color:var(--yellow)">~9 Amper</b> yeter. Daha az akış → <b>daha ince tel</b> yeterli, daha az kayıp.</p>
+    </div>
+  </div>
+
+  <p>Aynı işi (2000 W) yaptılar ama yüksek voltaj <b>yarı yarıya daha az amper</b> kullandı. İşte bu yüzden fırın, klima, çamaşır makinesi gibi <b class="k">güçlü aletler</b> yüksek voltaj sever: daha az amperle aynı gücü alırlar, teller incelir ve daha az enerji ısı olarak boşa gider.</p>
+
+  <div class="note">
+    <b>🧠 Anahtar fikir:</b> Bir alet "fazla voltaj istiyor" demek genelde "çok güçlü, ve o gücü ince telle güvenli almak için yüksek basınç istiyor" demektir. Telefon şarjı az güç ister, o yüzden içindeki adaptör 220V'u alıp <b>5V</b> gibi küçücük bir voltaja düşürür — telefonun hassas parçaları yüksek basınca dayanamaz.
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Yüksek voltaj = yüksek basınç. Güçlü makineler (fırın, klima) yüksek basıncı sever çünkü işi az "su" (amper) ile, ince boruyla hallederler. Telefon gibi minik şeyler yüksek basınçtan zarar görür, o yüzden şarj aleti basıncı kısar.
+  </div>
+</section>
+
+<!-- 9 FREKANS -->
+<section id="frekans">
+  <h2><span class="chip">9</span> Frekans (Hz): elektrik ileri-geri sallanır</h2>
+  <p class="big">Evdeki elektrik tek yönde akmaz — saniyede onlarca kez <b class="k">yön değiştirir</b>: ileri, geri, ileri, geri... Buna <b>alternatif akım (AC)</b> denir. Frekans, bunu <b>saniyede kaç kez</b> yaptığıdır. Birimi <b>Hertz (Hz)</b>.</p>
+
+  <h3>İki tür akım: DC ve AC</h3>
+  <div class="analogy">
+    <div class="card">
+      <h3 style="margin-top:4px">🔋 DC — Doğru Akım</h3>
+      <p class="muted">Elektrik hep <b>tek yöne</b> akar. Piller, telefon, USB böyle çalışır. Su benzetmesinde: tek yönde akan nehir.</p>
+      <div class="acwire"><span class="acdot dc"></span><span class="acdot dc" style="animation-delay:.6s"></span><span class="acdot dc" style="animation-delay:1.2s"></span></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:4px">🔌 AC — Alternatif Akım</h3>
+      <p class="muted">Elektrik sürekli <b>ileri-geri sallanır.</b> Prizden gelen elektrik budur. Su benzetmesinde: gelgit gibi sağa-sola çalkalanan su.</p>
+      <div class="acwire"><span class="acdot ac"></span><span class="acdot ac" style="animation-delay:.3s; left:50%"></span></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="stage-label">İnteraktif frekans demosu</span>
+    <p class="muted" style="margin-top:0">Elektriğin sallanması bir dalga çizer. Frekansı değiştir — dalganın hızına bak:</p>
+
+    <svg class="wave hz50" id="waveSvg" viewBox="0 0 400 120" preserveAspectRatio="none">
+      <g class="wavemove">
+        <path id="sinePath" d="" fill="none" stroke="#ffe24b" stroke-width="3"/>
+      </g>
+      <line x1="0" y1="60" x2="400" y2="60" stroke="#2a3457" stroke-width="1"/>
+    </svg>
+
+    <div class="hzbtns">
+      <button id="hz50" class="on">🌍 50 Hz (Avrupa/Türkiye/S.Arabistan)</button>
+      <button id="hz60" class="ghost">🇺🇸 60 Hz (ABD/Japonya)</button>
+    </div>
+    <p class="muted" id="hzMsg">Şu an <b style="color:var(--amber)">50 Hz</b>: elektrik saniyede 50 kez ileri-geri gidiyor. (Gerçekte gözle göremeyecek kadar hızlı — burada yavaşlattık.)</p>
+  </div>
+
+  <h3>Neden elektrik düz akmak yerine sallanıyor (neden AC)?</h3>
+  <ul>
+    <li><b class="k">Voltajı kolayca değiştirebilmek için.</b> AC, "transformatör" denen basit bir aletle voltajı yükseltip düşürebilir. Santralde voltajı çok yükseltip (çok az amperle) uzun mesafe taşırlar, sonra mahallende tekrar düşürürler. DC ile bu çok zordur.</li>
+    <li><b class="k">Uzak mesafede az kayıp.</b> Yüksek voltaj + düşük amper = tellerde az ısı kaybı (8. bölümdeki mantık). Şehirler arası iletim bu yüzden AC ile yapılır.</li>
+  </ul>
+
+  <h3>50 Hz mi, 60 Hz mi — fark eder mi?</h3>
+  <p>Voltaj gibi bu da bir <b class="k">tarih meselesi</b>: Avrupa 50 Hz, Amerika 60 Hz standardını seçti ve ikisi de kilitlendi. Pratikte:</p>
+  <ul>
+    <li>📱 Modern cihazların çoğu (telefon, laptop, TV) <b>umursamaz</b> — etikette "50/60 Hz" yazar, her yerde çalışır.</li>
+    <li>⏰ Eski <b>motorlu/saatli</b> cihazlar takılır: 60 Hz için yapılmış bir motor 50 Hz'de biraz yavaş döner; şebeke saatleri farklı ülkede şaşar.</li>
+    <li>🔁 Frekans, voltajdan <b>ayrı</b> bir şeydir: bir ülke 220V/50Hz, başka biri 120V/60Hz olabilir — iki bağımsız özellik.</li>
+  </ul>
+
+  <div class="note">
+    <b>ℹ️ Pil neden DC, priz neden AC?</b> Piller kimyasal tepkimeyle tek yönde elektrik üretir (DC). Şebeke ise dev döner jeneratörlerle üretilir; dönen mıknatıs doğal olarak ileri-geri akım (AC) üretir. Telefonunun şarj adaptörü prizden gelen AC'yi alıp telefonun istediği DC'ye çevirir.
+  </div>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> Pildeki elektrik tek yöne akar (DC). Prizdeki elektrik ise çok hızlı ileri-geri sallanır (AC). Bir saniyede kaç kez salландığı = frekans. Avrupa'da 50, Amerika'da 60 — ama telefonun ikisini de sever.
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="ulkeler">
+  <h2><span class="chip">10</span> Neden farklı ülkeler farklı voltaj kullanır?</h2>
+  <p>Dünyada iki büyük sistem var. Bu, teknik bir karardan çok <b class="k">tarih ve zamanlama</b> meselesidir.</p>
+
+  <div class="stage">
+    <span class="stage-label">İki dünya standardı</span>
+    <div class="vbars">
+      <div class="vbar v110">
+        <div class="num" style="color:var(--amber)">~110–120V</div>
+        <div class="col" style="height:90px"></div>
+        <small>🇺🇸 ABD, Kanada,<br>Japonya, Meksika</small>
+      </div>
+      <div class="vbar v220">
+        <div class="num" style="color:#ff7a7a">~220–240V</div>
+        <div class="col" style="height:170px"></div>
+        <small>🇪🇺 Avrupa, 🇹🇷 Türkiye,<br>🇸🇦 S.Arabistan, Afrika, Asya</small>
+      </div>
+    </div>
+  </div>
+
+  <h3>Hikaye nasıl başladı?</h3>
+  <ul>
+    <li><b class="k">1880'ler — Edison'un seçimi:</b> Amerika'da elektriği ilk yaygınlaştıran Edison, dönemin ampulleri için güvenli bulduğu <b>110V</b> ile başladı. Bir kere milyonlarca ev ve cihaz 110V'a göre kurulunca, değiştirmek imkânsız hale geldi.</li>
+    <li><b class="k">Avrupa sonra geldi:</b> Avrupa şebekesini daha sonra kurarken mühendisler şunu fark etti: voltajı <b>220V</b> yaparsan aynı gücü <b>yarı amperle</b> taşırsın → daha ince, daha ucuz bakır tel, daha az enerji kaybı. Henüz milyonlarca eski cihaz olmadığı için yüksek voltaja geçmek kolaydı.</li>
+    <li><b class="k">Sonuç:</b> ABD "erken başladığı için" 110V'da kilitlendi; Avrupa ve sonradan elektriklenen ülkeler daha verimli 220V'u seçti. Türkiye, Suudi Arabistan, BAE — hepsi 220–240V.</li>
+  </ul>
+
+  <table>
+    <tr><th></th><th>110–120V (Amerika tipi)</th><th>220–240V (Avrupa/Dünya tipi)</th></tr>
+    <tr><td>Aynı güç için amper</td><td>Daha fazla amper</td><td>Daha az amper ✅</td></tr>
+    <tr><td>Bakır tel</td><td>Daha kalın gerekir</td><td>Daha ince yeter ✅</td></tr>
+    <tr><td>Enerji kaybı</td><td>Biraz daha fazla</td><td>Daha az ✅</td></tr>
+    <tr><td>Çarpılma riski</td><td>Daha düşük ✅</td><td>Daha tehlikeli ⚠️</td></tr>
+    <tr><td>Verimlilik</td><td>Düşük</td><td>Yüksek ✅</td></tr>
+  </table>
+
+  <div class="note">
+    <b>🔌 Peki neden fiş şekilleri de farklı?</b> Her ülke kendi sistemini kurarken kendi fişini de tasarladı. Bu yüzden seyahatte <b>adaptör</b> taşırsın. Ama dikkat: adaptör sadece fişin <i>şeklini</i> çevirir, voltajı çevirmez! 110V'luk bir Amerikan cihazını doğrudan 220V'a takarsan cihaz yanabilir — bunun için ayrı bir <b class="k">voltaj çeviriciye (transformatör)</b> ihtiyaç var.
+  </div>
+
+  <p><b>Frekans farkı (bonus):</b> Amerika sistemi saniyede 60 kez (60 Hz), Avrupa/Türkiye 50 kez (50 Hz) yön değiştirir. Bu yüzden bazı eski motorlu cihazlar (saatler, bazı motorlar) yanlış ülkede biraz farklı çalışır.</p>
+
+  <div class="kid">
+    <b>👦 12 yaş özeti:</b> ABD elektriğe erken başladı ve 110V'da takılı kaldı. Avrupa sonra geldi ve "220V daha akıllıca, daha az tel harcar" deyip onu seçti. İkisi de çalışır, sadece farklı tarihlerin sonucu — ve bu yüzden başka ülkede prizine adaptör lazım.
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="guvenlik">
+  <h2><span class="chip">11</span> Evde elektrik güvenliği — altın kurallar</h2>
+  <div class="card">
+    <ul>
+      <li>🔌 <b>Tek prize çok güçlü alet takma.</b> Özellikle çoklu priz (uzatma) üstünden ısıtıcı + kettle + fırın aynı anda = sigorta atar veya tehlike.</li>
+      <li>🚫 <b>Sigorta sık atıyorsa</b> köprülemeyi/çiviyi unut — o hatta ya çok yük biniyordur ya da bir arıza vardır. Sebebi çöz, sigortayı susturma.</li>
+      <li>💧 <b>Su + elektrik = ölüm.</b> Islak elle prize/anahtara dokunma. Banyo ve mutfakta kaçak akım rölesi (RCD) olsun.</li>
+      <li>🧯 <b>Yanık koku, sıcak priz, kararan priz</b> = hemen o hattı kapat, elektrikçi çağır.</li>
+      <li>🪫 <b>Hasarlı kabloyu</b> bantla idare etme; değiştir. Çıplak bakır görünüyorsa kullanma.</li>
+      <li>👶 <b>Çocuk varsa</b> priz koruyucu kullan.</li>
+      <li>🌍 <b>Seyahatte</b> cihazın etiketine bak: "100–240V" yazıyorsa her yerde çalışır (sadece fiş adaptörü yeter). Sadece "120V" yazıyorsa 220V ülkesinde voltaj çevirici gerekir.</li>
+    </ul>
+  </div>
+
+  <div class="ok">
+    <b>✅ Hatırla:</b> Evindeki tüm sistem aslında tek bir amaca hizmet eder — elektriği <b>işini yapacak kadar</b> getirmek, ama <b>zarar verecek kadar</b> getirmemek. Sigorta, kalın mutfak teli, doğru voltaj... hepsi bu dengenin parçası.
+  </div>
+</section>
+
+<div class="footer">
+  ⚡ Evde Elektrik Rehberi · NeverNote · Animasyonlu öğrenme dokümanı<br>
+  <span class="muted">Demolar tarayıcıda çalışır; internet gerektirmez.</span>
+</div>
+
+</div>
+
+<script>
+/* ---------- Breaker demo ---------- */
+(function(){
+  const LIMIT = 16;
+  let load = 0;
+  let tripped = false;
+  const buttons = document.querySelectorAll('#appList button');
+  const ampVal = document.getElementById('ampVal');
+  const fill = document.getElementById('ampFill');
+  const breaker = document.getElementById('breaker');
+  const brState = document.getElementById('brState');
+  const brMsg = document.getElementById('brMsg');
+  const reset = document.getElementById('resetBtn');
+
+  function render(){
+    ampVal.textContent = load;
+    const pct = Math.min(100, (load/ (LIMIT/0.75)) *100); // 16A sits at 75% mark
+    fill.style.width = Math.min(100,(load/LIMIT)*75) + '%';
+    if(tripped){
+      breaker.classList.add('tripped');
+      brState.textContent = 'ATTI ⛔';
+      fill.style.width = '0%';
+      ampVal.textContent = 0;
+    } else {
+      breaker.classList.remove('tripped');
+      brState.textContent = 'AÇIK ✅';
+    }
+  }
+
+  buttons.forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(tripped){ brMsg.textContent='Sigorta atmış durumda. Önce "Sıfırla" ile kaldır.'; return; }
+      const a = +b.dataset.a;
+      if(b.classList.contains('on')){
+        b.classList.remove('on'); load -= a;
+      } else {
+        b.classList.add('on'); load += a;
+      }
+      if(load > LIMIT){
+        tripped = true;
+        brMsg.innerHTML = '⛔ <b style="color:#ff6a6a">SİGORTA ATTI!</b> Toplam '+load+'A, sınır olan 16A\'i aştı. Elektrik kesildi — yangın önlendi. Bu güvenlik içindir.';
+        buttons.forEach(x=>x.classList.remove('on'));
+      } else {
+        const left = LIMIT-load;
+        brMsg.textContent = 'Toplam '+load+'A çekiliyor. Sınıra '+left+'A kaldı.'+(left<=3?' ⚠️ Sınıra çok yaklaştın!':'');
+      }
+      render();
+    });
+  });
+
+  reset.addEventListener('click',()=>{
+    load=0; tripped=false;
+    buttons.forEach(x=>x.classList.remove('on'));
+    brMsg.textContent = 'Sıfırlandı. Aletleri tekrar ekleyebilirsin.';
+    render();
+  });
+  render();
+})();
+
+/* ---------- Overload heat demo ---------- */
+(function(){
+  const wire = document.getElementById('heatwire');
+  const msg = document.getElementById('heatMsg');
+  const over = document.getElementById('overloadBtn');
+  const cool = document.getElementById('coolBtn');
+  let t;
+  over.addEventListener('click',()=>{
+    clearTimeout(t);
+    msg.innerHTML = '⚡ Aşırı akım bindi... tel <b style="color:#ff9a3c">ısınıyor</b>...';
+    setTimeout(()=>{
+      wire.classList.add('hot');
+      msg.innerHTML = '🔥 <b style="color:#ff5a5a">Tel kızardı! Plastik yalıtım eriyor — YANGIN riski!</b> İşte sigortanın önlediği şey tam olarak budur.';
+    },500);
+  });
+  cool.addEventListener('click',()=>{
+    wire.classList.remove('hot');
+    msg.textContent = 'Tel tekrar normal sıcaklıkta. ✅';
+  });
+})();
+
+/* ---------- Resistance demo ---------- */
+(function(){
+  const V = 220;
+  const range = document.getElementById('resRange');
+  const resVal = document.getElementById('resVal');
+  const amp = document.getElementById('resAmp');
+  const heat = document.getElementById('resHeat');
+  const sq = document.getElementById('resSqueeze');
+  const pipe = document.getElementById('resPipe');
+  const drop = document.getElementById('resDrop');
+  const msg = document.getElementById('resMsg');
+  let raf;
+
+  function update(){
+    const R = +range.value;
+    resVal.textContent = R;
+    const I = Math.round(V/R);
+    amp.textContent = I;
+    // squeeze width grows with resistance (1..20 -> 5%..85%)
+    sq.style.width = (5 + (R-1)/19*80) + '%';
+    // drop speed depends on current
+    const dur = Math.max(0.5, 4 - I/20);
+    drop.style.transition = 'left '+dur+'s linear';
+    // heat: high resistance + some current = hot. We model heat ~ I*I*R but keep simple by R band
+    if(R>=14){ heat.textContent='Çok yüksek 🔥'; heat.style.color='#ff5a5a'; pipe.classList.add('hot');
+      msg.innerHTML='Yüksek direnç: az akım geçiyor ama geçtiği yer <b style="color:#ff7a3c">çok ısınıyor</b> — ısıtıcı teli tam böyledir.'; }
+    else if(R>=8){ heat.textContent='Orta'; heat.style.color='var(--amber)'; pipe.classList.remove('hot');
+      msg.textContent='Orta direnç: akım azaldı, ısınma arttı.'; }
+    else { heat.textContent='Az'; heat.style.color='var(--green)'; pipe.classList.remove('hot');
+      msg.textContent='Düşük direnç: bol akım, az ısı. Kablolar böyle olmalı.'; }
+  }
+  // animate drop looping
+  function loopDrop(){
+    drop.style.left = '-14px';
+    requestAnimationFrame(()=>{ drop.style.left = '100%'; });
+  }
+  range.addEventListener('input', update);
+  setInterval(loopDrop, 1200);
+  loopDrop(); update();
+})();
+
+/* ---------- Frequency / AC demo ---------- */
+(function(){
+  // build sine path: period 50px, amplitude 28, midline y=60, x 0..800
+  let d = 'M0 60';
+  for(let x=0; x<800; x+=50){
+    d += ' Q '+(x+12.5)+' 32 '+(x+25)+' 60 Q '+(x+37.5)+' 88 '+(x+50)+' 60';
+  }
+  document.getElementById('sinePath').setAttribute('d', d);
+
+  const svg = document.getElementById('waveSvg');
+  const b50 = document.getElementById('hz50');
+  const b60 = document.getElementById('hz60');
+  const msg = document.getElementById('hzMsg');
+
+  function set50(){
+    svg.classList.remove('hz60'); svg.classList.add('hz50');
+    b50.className='on'; b60.className='ghost';
+    msg.innerHTML='Şu an <b style="color:var(--amber)">50 Hz</b>: elektrik saniyede 50 kez ileri-geri gidiyor. (Gerçekte gözle göremeyecek kadar hızlı — burada yavaşlattık.)';
+  }
+  function set60(){
+    svg.classList.remove('hz50'); svg.classList.add('hz60');
+    b60.className='on'; b50.className='ghost';
+    msg.innerHTML='Şu an <b style="color:var(--amber)">60 Hz</b>: saniyede 60 kez — 50 Hz\'den biraz daha hızlı. Dalga sıklaştı. ABD ve Japonya bunu kullanır.';
+  }
+  b50.addEventListener('click', set50);
+  b60.addEventListener('click', set60);
+})();
+</script>
+</body>
+</html>

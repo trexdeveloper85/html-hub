@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Hub</title>
+<style>
+  :root{--bg:#0b1020;--panel:#141b32;--ink:#eef2ff;--muted:#9fb0d4;--line:#2a3457;--amber:#ffb020}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 18px 100px}
+  header{text-align:center;margin-bottom:36px}
+  header .b{font-size:2.6rem;filter:drop-shadow(0 0 14px #ffe24b)}
+  h1{font-size:2rem;margin:.2em 0}
+  header p{color:var(--muted)}
+  .card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:20px 22px;margin:14px 0;transition:transform .1s,border-color .2s}
+  .card:hover{transform:translateY(-2px);border-color:var(--amber)}
+  .card h2{margin:0 0 6px;font-size:1.25rem}
+  .card .tag{color:var(--amber);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+  .card p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+  .foot{text-align:center;color:var(--muted);font-size:.82rem;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="b">⚡</div>
+    <h1>HTML Hub</h1>
+    <p>Paylaşılabilir interaktif dokümanlar</p>
+  </header>
+
+  <a class="card" href="evde-elektrik-rehberi.html">
+    <div class="tag">Öğretici · Animasyonlu</div>
+    <h2>Evde Elektrik Nasıl Çalışır?</h2>
+    <p>Volt, amper, watt, direnç, frekans, sigorta ve voltaj sistemleri — su benzetmeleri ve interaktif demolarla. 12 yaş ve üstü için.</p>
+  </a>
+
+  <div class="foot">github.io üzerinden yayınlanıyor · GitHub Pages</div>
+</div>
+</body>
+</html>
